@@ -8,14 +8,14 @@ import ResumeModal from "./ResumeModal";
 
 const TYPE_SEQUENCES = [
   { cmd: "whoami", out: "Kushal Sai Vema  —  Software Engineer" },
-  { cmd: "cat stack.txt", out: "Go · Python · React · Terraform · AWS · Kubernetes" },
-  { cmd: "grep -i passion interests.log", out: "Infrastructure · AI · Full-Stack · Systems Design" },
+  { cmd: "cat stack.txt", out: "Python · Java · C++ · Go · React · Terraform · AWS · Kubernetes" },
+  { cmd: "grep -i passion interests.log", out: "Full-Stack · AI · Infrastructure · Systems Design" },
   { cmd: "./status --check", out: "► Open to full-stack & infrastructure roles" },
 ];
 
 const COMMANDS: Record<string, string> = {
   help: "Available commands:\n  whoami      — who am I\n  skills      — tech stack overview\n  experience  — work history\n  projects    — what I've built\n  contact     — get in touch\n  resume      — request my resume\n  blog        — my writing\n  clear       — clear terminal\n  sudo hire kushal — 👀",
-  whoami: "Kushal Sai Vema — Software Engineer\nFull-Stack · Cloud · DevOps · AI\nBased in Seattle, WA",
+  whoami: "Kushal Sai Vema — Software Engineer\nFull-Stack · Cloud · DevOps · AI\nCurrently based in Seattle, WA",
   skills: "Languages: Go, Python, Java, C++, TypeScript\nCloud: AWS, GCP, Azure, Terraform, Kubernetes\nFrontend: React, Next.js, Angular\nBackend: Node.js, Django, Spring Boot\nMonitoring: Grafana, Kibana, Elasticsearch",
   experience: "Rubrik Inc. — Software Engineer (Jun 2025–Apr 2026)\n  90% security uplift · 84% faster deploys · 95% less flaky tests\n\nG-MAC Technologies — Cloud Trainee (May 2021–Jul 2022)\n  Full-stack cloud applications",
   projects: "ChillNflix - Netflix Recommendation System\n  Full-stack clone + 3 AI-powered social features\n  Stack: JavaScript, Python, MongoDB, GPT-5, AWS",

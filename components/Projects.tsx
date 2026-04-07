@@ -2,8 +2,10 @@
 
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { GitBranch, ExternalLink, Bot, Users, MessageSquare, ArrowUpRight } from "lucide-react";
+import { GitBranch, ExternalLink, Bot, Users, MessageSquare, ArrowUpRight, FileText } from "lucide-react";
 import { PROJECT } from "@/lib/data";
+import dynamic from "next/dynamic";
+const PDFModal = dynamic(() => import("./PDFModal"), { ssr: false });
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   bot: <Bot size={18} />,
@@ -15,6 +17,7 @@ export default function Projects() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [hovering, setHovering] = useState(false);
+  const [pdfOpen, setPdfOpen] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -80,7 +83,14 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      onClick={(e) => { e.stopPropagation(); setPdfOpen(true); }}
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all"
+                      style={{ background: "rgba(125,168,130,0.1)", border: "1px solid rgba(125,168,130,0.3)", color: "#7da882" }}
+                      onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(125,168,130,0.2)")}
+                      onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(125,168,130,0.1)")}
+                    ><FileText size={14} /> View Report</button>
                     <a href={PROJECT.github} target="_blank" rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all"
@@ -198,6 +208,8 @@ export default function Projects() {
           </p>
         </motion.div>
       </div>
+
+      <PDFModal open={pdfOpen} onClose={() => setPdfOpen(false)} />
     </section>
   );
 }

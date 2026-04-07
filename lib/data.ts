@@ -8,8 +8,7 @@ export const PERSONAL = {
   phone: "+1 (408) 668-4377",
   github: "https://github.com/Kushal3096",
   linkedin: "https://linkedin.com/in/kushal-sai-3096vks",
-  googleCalendarLink: "YOUR_GOOGLE_CALENDAR_APPOINTMENT_LINK",
-  resumeDriveLink: "YOUR_GOOGLE_DRIVE_RESUME_LINK",
+  googleCalendarLink: "https://calendar.app.google/obUA5Uvq6a75ah8X6",
   rubrikStartDate: "2025-06-01",
 };
 
@@ -21,7 +20,7 @@ export const EXPERIENCE = [
     location: "Seattle, WA",
     period: "June 2025 – April 2026",
     summary:
-      "Led security, observability, and deployment optimization on the NAS-CD Platform team — shipping infrastructure improvements that measurably accelerated delivery pipelines and hardened fleet-wide security posture.",
+      "Handled security, observability, and deployment optimization on the NAS-CD Platform team where I infrastructure improvements that measurably accelerated delivery pipelines and hardened fleet-wide security posture.",
     metrics: [
       { value: 90, label: "Security posture uplift", suffix: "%" },
       { value: 84, label: "Faster deploy execution", suffix: "%" },

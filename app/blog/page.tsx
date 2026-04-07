@@ -2,19 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Heart, Repeat2, MessageCircle, Bookmark, Clock } from "lucide-react";
-import { BLOG_POSTS, BLOG_CATEGORIES, getCategoryClass } from "@/lib/blog";
+import { ArrowLeft, Clock, ArrowUpRight } from "lucide-react";
+import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blog";
 
-const ENGAGEMENT_TABLE = [
-  { replies: 4,  reposts: 14,  likes: 47  },
-  { replies: 7,  reposts: 28,  likes: 89  },
-  { replies: 3,  reposts: 9,   likes: 31  },
-  { replies: 11, reposts: 31,  likes: 124 },
-  { replies: 5,  reposts: 17,  likes: 52  },
-  { replies: 8,  reposts: 22,  likes: 73  },
-  { replies: 2,  reposts: 6,   likes: 18  },
-  { replies: 9,  reposts: 35,  likes: 108 },
-  { replies: 6,  reposts: 19,  likes: 61  },
+const WRAP_GRADIENTS = [
+  { bg: "linear-gradient(135deg, #1a0a00 0%, #7a3010 55%, #c07840 100%)", label: "#f0c090" },
+  { bg: "linear-gradient(135deg, #041a08 0%, #2d6b3a 55%, #7da882 100%)", label: "#b8e8c0" },
+  { bg: "linear-gradient(135deg, #1a1200 0%, #8a6210 55%, #c4a248 100%)", label: "#f0d890" },
+  { bg: "linear-gradient(135deg, #180800 0%, #8b3a10 55%, #d4784a 100%)", label: "#f4c0a0" },
+  { bg: "linear-gradient(135deg, #040f08 0%, #1e4a28 55%, #4a8a5a 100%)", label: "#a8d8b0" },
+  { bg: "linear-gradient(135deg, #150a00 0%, #6b3810 55%, #a06030 100%)", label: "#e0b090" },
+  { bg: "linear-gradient(135deg, #1a1000 0%, #7a5a20 55%, #b89050 100%)", label: "#e8d0a0" },
 ];
 
 function relativeDate(dateStr: string) {
@@ -35,7 +33,7 @@ export default function BlogPage() {
 
   return (
     <main className="min-h-screen gradient-mesh">
-      <div className="max-w-[620px] mx-auto">
+      <div className="max-w-[680px] mx-auto">
         {/* Sticky header */}
         <div className="sticky top-0 z-10 px-4 py-3 flex items-center gap-4"
           style={{ background: "rgba(14,11,7,0.9)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(196,162,72,0.1)" }}
@@ -52,8 +50,8 @@ export default function BlogPage() {
 
         {/* Profile */}
         <div className="px-4 pt-6 pb-4" style={{ borderBottom: "1px solid rgba(196,162,72,0.1)" }}>
-          <div className="flex items-start justify-between mb-3">
-            <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold font-mono font-display"
+          <div className="mb-3">
+            <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold font-mono"
               style={{ background: "rgba(192,120,64,0.12)", color: "#c07840", border: "2px solid rgba(192,120,64,0.3)" }}
             >K</div>
           </div>
@@ -61,12 +59,12 @@ export default function BlogPage() {
             <span className="text-lg font-bold font-display mr-2" style={{ color: "#ede4d0" }}>Kushal Sai Vema</span>
             <span className="text-sm font-mono" style={{ color: "#4a3a28" }}>@kushalsai</span>
           </div>
-          <p className="text-sm mb-3" style={{ color: "#a89068" }}>Software Engineer · Full-Stack · Cloud · DevOps · AI · Seattle, WA</p>
+          <p className="text-sm mb-2" style={{ color: "#a89068" }}>Software Engineer · Full-Stack · Cloud · DevOps · AI · Seattle, WA</p>
           <p className="text-sm" style={{ color: "#6a5840" }}>Notes on tech, AI, cloud infrastructure, and how software connects to the world.</p>
         </div>
 
         {/* Category tabs */}
-        <div className="flex overflow-x-auto px-4 py-0 gap-0"
+        <div className="flex overflow-x-auto px-4 gap-0"
           style={{ borderBottom: "1px solid rgba(196,162,72,0.1)" }}
         >
           {BLOG_CATEGORIES.map((cat) => (
@@ -83,84 +81,69 @@ export default function BlogPage() {
           ))}
         </div>
 
-        {/* Feed */}
-        <div>
+        {/* Feed — Spotify Wrapped cards, earthy tones */}
+        <div className="px-4 py-6 grid gap-4">
           {sorted.map((post, i) => {
-            const eng = ENGAGEMENT_TABLE[i % ENGAGEMENT_TABLE.length];
+            const g = WRAP_GRADIENTS[i % WRAP_GRADIENTS.length];
             return (
               <Link key={post.slug} href={"/blog/" + post.slug} className="block group">
-                <article
-                  className="px-4 py-4 transition-colors"
-                  style={{ borderBottom: "1px solid rgba(196,162,72,0.07)" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(192,120,64,0.03)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                <div
+                  className="relative rounded-2xl p-5 overflow-hidden transition-transform duration-200 group-hover:scale-[1.015]"
+                  style={{ background: g.bg }}
                 >
-                  <div className="flex gap-3">
-                    <div className="shrink-0">
-                      <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold font-mono"
-                        style={{ background: "rgba(192,120,64,0.1)", color: "#c07840", border: "1px solid rgba(192,120,64,0.22)" }}
-                      >K</div>
+                  {/* Grain */}
+                  <div className="absolute inset-0 rounded-2xl pointer-events-none"
+                    style={{
+                      backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+                      opacity: 0.06,
+                    }}
+                  />
+
+                  <div className="relative">
+                    {/* Top row */}
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono px-2.5 py-1 rounded-full"
+                        style={{ background: "rgba(0,0,0,0.3)", color: g.label }}
+                      >{post.category}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="flex items-center gap-1 text-xs font-mono" style={{ color: "rgba(255,255,255,0.35)" }}>
+                          <Clock size={10} />{post.readTime} min
+                        </span>
+                        <span className="text-xs font-mono" style={{ color: "rgba(255,255,255,0.25)" }}>
+                          {relativeDate(post.date)}
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 flex-wrap mb-1">
-                        <span className="text-sm font-semibold" style={{ color: "#ede4d0" }}>Kushal Sai Vema</span>
-                        <span className="text-xs font-mono" style={{ color: "#4a3a28" }}>@kushalsai</span>
-                        <span style={{ color: "#3a2a18" }}>·</span>
-                        <span className="text-xs font-mono" style={{ color: "#4a3a28" }}>{relativeDate(post.date)}</span>
+                    {/* Title */}
+                    <h3 className="font-bold leading-snug mb-2" style={{ color: "#ffffff", fontSize: "1rem" }}>
+                      {post.title}
+                    </h3>
+
+                    {/* Excerpt */}
+                    <p className="text-sm leading-relaxed line-clamp-2 mb-3" style={{ color: "rgba(255,255,255,0.55)" }}>
+                      {post.excerpt}
+                    </p>
+
+                    {/* Footer: tags + read link */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap gap-1.5">
+                        {post.tags.slice(0, 3).map((tag) => (
+                          <span key={tag} className="text-xs font-mono" style={{ color: "rgba(255,255,255,0.3)" }}>#{tag}</span>
+                        ))}
                       </div>
-
-                      <p className="text-sm font-semibold leading-snug mb-2" style={{ color: "#ede4d0" }}>{post.title}</p>
-                      <p className="text-sm leading-relaxed mb-3" style={{ color: "#6a5840" }}>{post.excerpt}</p>
-
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className={"px-2 py-0.5 rounded-md text-xs font-mono " + getCategoryClass(post.category)}>
-                          {post.category}
-                        </span>
-                        <span className="flex items-center gap-1 text-xs font-mono" style={{ color: "#4a3a28" }}>
-                          <Clock size={10} />{post.readTime} min read
-                        </span>
-                      </div>
-
-                      {post.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 mb-3">
-                          {post.tags.map((tag) => (
-                            <span key={tag} className="text-xs font-mono" style={{ color: "#7a5a3a" }}>#{tag}</span>
-                          ))}
-                        </div>
-                      )}
-
-                      <div className="flex items-center gap-6 mt-1">
-                        <button className="flex items-center gap-1.5 text-xs font-mono transition-colors" style={{ color: "#3a2a18" }}
-                          onClick={(e) => e.preventDefault()}
-                          onMouseEnter={(e) => (e.currentTarget.style.color = "#6eaaff")}
-                          onMouseLeave={(e) => (e.currentTarget.style.color = "#3a2a18")}
-                        ><MessageCircle size={15} />{eng.replies}</button>
-                        <button className="flex items-center gap-1.5 text-xs font-mono transition-colors" style={{ color: "#3a2a18" }}
-                          onClick={(e) => e.preventDefault()}
-                          onMouseEnter={(e) => (e.currentTarget.style.color = "#7da882")}
-                          onMouseLeave={(e) => (e.currentTarget.style.color = "#3a2a18")}
-                        ><Repeat2 size={15} />{eng.reposts}</button>
-                        <button className="flex items-center gap-1.5 text-xs font-mono transition-colors" style={{ color: "#3a2a18" }}
-                          onClick={(e) => e.preventDefault()}
-                          onMouseEnter={(e) => (e.currentTarget.style.color = "#c07840")}
-                          onMouseLeave={(e) => (e.currentTarget.style.color = "#3a2a18")}
-                        ><Heart size={15} />{eng.likes}</button>
-                        <button className="flex items-center gap-1.5 text-xs font-mono transition-colors ml-auto" style={{ color: "#3a2a18" }}
-                          onClick={(e) => e.preventDefault()}
-                          onMouseEnter={(e) => (e.currentTarget.style.color = "#c4a248")}
-                          onMouseLeave={(e) => (e.currentTarget.style.color = "#3a2a18")}
-                        ><Bookmark size={15} /></button>
-                      </div>
+                      <span className="flex items-center gap-1 text-xs font-mono opacity-60 group-hover:opacity-100 transition-opacity"
+                        style={{ color: g.label }}
+                      >read <ArrowUpRight size={12} /></span>
                     </div>
                   </div>
-                </article>
+                </div>
               </Link>
             );
           })}
         </div>
 
-        <div className="px-4 py-8 text-center">
+        <div className="px-4 py-6 text-center">
           <p className="text-xs font-mono" style={{ color: "#2a1e10" }}>· end of feed ·</p>
         </div>
       </div>

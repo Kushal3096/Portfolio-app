@@ -72,7 +72,7 @@ export default function Contact() {
             Let&apos;s connect
           </h2>
           <p className="text-base leading-relaxed" style={{ color: "#6a5840", maxWidth: "480px" }}>
-            Whether you have an opportunity, a question, or just want to talk shop — I&apos;m always up for a good conversation.
+            Whether you have an opportunity, a question, or just wanna talk shop, always up for a good conversation!
           </p>
         </motion.div>
 
