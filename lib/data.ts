@@ -4,7 +4,7 @@ export const PERSONAL = {
   tagline: "Full-Stack · Cloud · DevOps · AI",
   location: "Seattle, WA",
   timezone: "America/Los_Angeles",
-  email: "Vemashalsai@gmail.com",
+  email: "vemashalsai@gmail.com",
   phone: "+1 (408) 668-4377",
   github: "https://github.com/Kushal3096",
   linkedin: "https://linkedin.com/in/kushal-sai-3096vks",
