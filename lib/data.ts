@@ -4,12 +4,12 @@ export const PERSONAL = {
   tagline: "Full-Stack · Cloud · DevOps · AI",
   location: "Seattle, WA",
   timezone: "America/Los_Angeles",
-  email: "vemashalsai@gmail.com",
+  email: "vemakushalsai@gmail.com",
   phone: "+1 (408) 668-4377",
   github: "https://github.com/Kushal3096",
   linkedin: "https://linkedin.com/in/kushal-sai-3096vks",
   googleCalendarLink: "https://calendar.app.google/obUA5Uvq6a75ah8X6",
-  rubrikStartDate: "2025-06-01",
+  rubrikStartDate: "2025-06-23",
 };
 
 export const EXPERIENCE = [
